@@ -17,7 +17,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   try {
     res = await fetch(BASE + path, init);
   } catch {
-    throw new ApiError(0, "network", "Cannot reach the LinkGuard backend. Is it running on port 8000?");
+    throw new ApiError(0, "network", "Cannot reach the LinkGuard backend. Please check that the server is running and try again.");
   }
   if (res.status === 204) return undefined as T;
   const text = await res.text();
