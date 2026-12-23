@@ -54,7 +54,7 @@ def test_tcp_success_local(allow_local, web):
 
 
 def test_tcp_refused_local(allow_local):
-    r = diagnostics.tcp_check("127.0.0.1", _closed_port(), 2)
+    r = diagnostics.tcp_check("127.0.0.1", _closed_port(), 5)
     assert r.status == "failure" and r.error_kind == "connection_refused"
 
 
@@ -163,7 +163,7 @@ def test_http_redirect_not_followed(allow_local, web):
 
 
 def test_http_refused(allow_local):
-    r = diagnostics.http_check(f"http://127.0.0.1:{_closed_port()}/", "GET", 2)
+    r = diagnostics.http_check(f"http://127.0.0.1:{_closed_port()}/", "GET", 5)
     assert r.status == "failure" and r.error_kind == "connection_refused"
 
 

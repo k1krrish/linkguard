@@ -22,25 +22,19 @@ export function Panel({
 }) {
   return (
     <section className={`glass animate-rise min-w-0 relative overflow-hidden group ${className}`}>
-      {/* Tactical HUD Corner Notches */}
-      <span className="pointer-events-none absolute top-0 left-0 h-2 w-2 border-t border-l border-cyan-400/40" />
-      <span className="pointer-events-none absolute top-0 right-0 h-2 w-2 border-t border-r border-cyan-400/40" />
-      <span className="pointer-events-none absolute bottom-0 left-0 h-2 w-2 border-b border-l border-cyan-400/40" />
-      <span className="pointer-events-none absolute bottom-0 right-0 h-2 w-2 border-b border-r border-cyan-400/40" />
-
       {(title || actions) && (
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-5 py-3.5 bg-neuro-surface/50 backdrop-blur-md">
+        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] px-5 py-4 bg-white/[0.015]">
           <div className="flex items-center gap-3">
             {Icon && (
-              <span className="grid h-8 w-8 place-items-center rounded border border-cyan-400/30 bg-cyan-500/10 text-cyan-300 shadow-hologram-sm">
+              <span className="grid h-8 w-8 place-items-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-[#d4f538]">
                 <Icon className="h-4 w-4" />
               </span>
             )}
             <div>
-              <h2 className="font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-white">
+              <h2 className="font-display text-sm sm:text-base font-semibold tracking-tight text-white">
                 {title}
               </h2>
-              {subtitle && <p className="text-xs text-slate-400 mt-0.5 font-medium leading-relaxed tracking-normal">{subtitle}</p>}
+              {subtitle && <p className="text-xs text-zinc-400 mt-0.5 leading-relaxed">{subtitle}</p>}
             </div>
           </div>
           {actions && <div className="flex items-center gap-2">{actions}</div>}
@@ -61,16 +55,16 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-cyan-500/15 pb-5 relative">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.07] pb-5 relative">
       <div>
-        <div className="flex items-center gap-2 mb-1.5 font-mono text-[10px] font-bold tracking-cyber text-cyan-400/80 uppercase">
-          <span className="inline-block h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse" />
-          <span>LINKGUARD // TACTICAL NETWORK FORENSICS</span>
+        <div className="inline-flex items-center gap-2 mb-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-400">
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span>LinkGuard Network Operations</span>
         </div>
-        <h1 className="font-display text-2xl sm:text-3xl font-black uppercase tracking-wider text-white drop-shadow-[0_0_15px_rgba(0,240,255,0.25)]">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
           {title}
         </h1>
-        {subtitle && <div className="mt-1 text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed font-medium">{subtitle}</div>}
+        {subtitle && <div className="mt-1 text-xs sm:text-sm text-zinc-400 max-w-3xl leading-relaxed">{subtitle}</div>}
       </div>
       {actions && <div className="no-print flex flex-wrap items-center gap-2.5">{actions}</div>}
     </div>
@@ -214,20 +208,14 @@ export function Stat({
   tone?: string;
 }) {
   return (
-    <div className="glass-card group relative flex h-full flex-col justify-between p-4 sm:p-5 transition-all duration-150 hover:border-cyan-500/40 hover:-translate-y-0.5 overflow-hidden">
-      {/* Corner HUD Ticks */}
-      <span className="pointer-events-none absolute top-0 right-0 h-2 w-2 border-t border-r border-cyan-400/35" />
-      <span className="pointer-events-none absolute bottom-0 left-0 h-2 w-2 border-b border-l border-cyan-400/35" />
-
-      <div className="flex items-center justify-between gap-2">
-        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400">{label}</span>
-        <div className="grid h-8 w-8 shrink-0 place-items-center rounded border border-cyan-400/20 bg-cyan-500/10 text-cyan-300 group-hover:border-cyan-400/45 group-hover:shadow-hologram-sm transition-all">
-          <Icon className="h-4 w-4" />
-        </div>
+    <div className="glass-card group relative flex h-full flex-col justify-between p-5 transition-all duration-150 hover:-translate-y-0.5 overflow-hidden">
+      <div className="flex items-center gap-2.5 text-zinc-400">
+        <Icon className="h-4 w-4 text-zinc-400 group-hover:text-[#d4f538] transition-colors" />
+        <span className="text-xs sm:text-sm font-medium">{label}</span>
       </div>
-      <div>
-        <div className={`mt-2 font-display text-2xl sm:text-3xl font-black tabular-nums tracking-wide ${tone}`}>{value}</div>
-        {hint && <div className="mt-1 text-xs text-slate-400 font-medium leading-normal">{hint}</div>}
+      <div className="mt-4">
+        <div className={`font-display text-3xl sm:text-4xl font-semibold tabular-nums tracking-tight ${tone}`}>{value}</div>
+        {hint && <div className="mt-1.5 text-xs text-zinc-400 leading-normal">{hint}</div>}
       </div>
     </div>
   );
@@ -262,7 +250,7 @@ export function Tabs<T extends string>({
             {t.count != null && (
               <span
                 className={`ml-2 rounded-full px-2 py-0.5 font-mono text-xs ${
-                  active ? "bg-cyan-500/25 text-cyan-200 font-bold" : "bg-white/[0.06] text-slate-400"
+                  active ? "bg-[#d4f538]/20 text-[#d4f538] font-bold" : "bg-white/[0.06] text-zinc-400"
                 }`}
               >
                 {t.count}

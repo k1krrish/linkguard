@@ -22,22 +22,22 @@ function BackendStatus() {
   const up = !!health && !healthError;
   return (
     <div
-      className="flex items-center gap-2.5 rounded-lg border border-neuro-cyan/20 bg-neuro-abyss/80 px-3 py-2 text-xs font-mono tracking-wider backdrop-blur-md"
+      className="flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-[#14171a]/90 px-3 py-2 text-xs font-mono backdrop-blur-md"
       role="status"
     >
       <span className="relative flex h-2 w-2">
-        {up && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-neuro-emerald opacity-75" />}
-        <span className={`relative inline-flex h-2 w-2 rounded-full ${up ? "bg-neuro-emerald shadow-[0_0_8px_#00ff88]" : healthError ? "bg-neuro-crimson shadow-[0_0_8px_#ff0055]" : "bg-slate-500"}`} />
+        {up && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />}
+        <span className={`relative inline-flex h-2 w-2 rounded-full ${up ? "bg-emerald-400 shadow-[0_0_8px_#10b981]" : healthError ? "bg-red-500 shadow-[0_0_8px_#ef4444]" : "bg-zinc-500"}`} />
       </span>
-      <span className="text-slate-300">
+      <span className="text-zinc-300">
         {up ? (
-          <span className="text-neuro-cyan">
-            <span className="opacity-60">[SYS // </span>v{health!.version} ACTIVE<span className="opacity-60">]</span>
+          <span className="text-emerald-400">
+            <span className="text-zinc-500">Engine </span>v{health!.version} Active
           </span>
         ) : healthError ? (
-          <span className="text-neuro-crimson">[SYS // OFFLINE]</span>
+          <span className="text-red-400">Engine Offline</span>
         ) : (
-          <span className="text-slate-400">[CONNECTING…]</span>
+          <span className="text-zinc-400">Connecting…</span>
         )}
       </span>
     </div>
@@ -48,26 +48,25 @@ function Sidebar({ active, onNavigate }: { active: string; onNavigate: () => voi
   const { list, loadSample, sampleBusy } = useApp();
 
   return (
-    <aside className="flex h-full w-64 shrink-0 flex-col border-r border-neuro-cyan/15 bg-neuro-abyss/90 backdrop-blur-2xl">
+    <aside className="flex h-full w-64 shrink-0 flex-col border-r border-white/[0.07] bg-[#0e1114]/95 backdrop-blur-2xl">
       {/* Brand Header */}
-      <a href="#/" onClick={onNavigate} className="flex items-center gap-3 px-5 py-4 border-b border-neuro-cyan/15 focus-visible:outline-none group">
-        <span className="relative grid h-10 w-10 place-items-center rounded-lg border border-neuro-cyan/40 bg-neuro-cyan/10 text-neuro-cyan shadow-[0_0_15px_rgba(0,240,255,0.2)] group-hover:shadow-[0_0_22px_rgba(0,240,255,0.4)] transition-all">
+      <a href="#/" onClick={onNavigate} className="flex items-center gap-3 px-5 py-4 border-b border-white/[0.07] focus-visible:outline-none group">
+        <span className="relative grid h-9 w-9 place-items-center rounded-xl border border-[#d4f538]/40 bg-[#d4f538]/10 text-[#d4f538] shadow-[0_0_16px_rgba(212,245,56,0.16)] group-hover:shadow-[0_0_22px_rgba(212,245,56,0.35)] transition-all">
           <ShieldCheck className="h-5 w-5" />
-          <span className="absolute -top-1 -right-1 h-2 w-2 rounded-full bg-neuro-cyan animate-pulse" />
         </span>
         <div>
           <div className="flex items-center gap-2">
-            <span className="font-display text-sm font-bold tracking-wider text-white">LINKGUARD</span>
-            <span className="rounded border border-neuro-cyan/40 bg-neuro-cyan/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-neuro-cyan">
-              v2.0
+            <span className="font-display text-sm font-bold tracking-tight text-white">LinkGuard</span>
+            <span className="rounded-md border border-[#d4f538]/30 bg-[#d4f538]/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#d4f538]">
+              2.0
             </span>
           </div>
-          <span className="block font-mono text-[11px] text-neuro-cyan/70 tracking-wide">NET // DETECTIVE</span>
+          <span className="block text-[11px] text-zinc-400">Network Operations</span>
         </div>
       </a>
 
       {/* Main Navigation */}
-      <nav className="p-3 space-y-1.5" aria-label="Main">
+      <nav className="p-3 space-y-1" aria-label="Main">
         {NAV.map((n) => {
           const on = active === n.key;
           return (
@@ -76,17 +75,17 @@ function Sidebar({ active, onNavigate }: { active: string; onNavigate: () => voi
               href={`#${n.to}`}
               onClick={onNavigate}
               aria-current={on ? "page" : undefined}
-              className={`group flex items-center justify-between rounded-lg px-3 py-2 text-xs font-mono tracking-wider transition-all duration-150 focus-visible:outline-none ${
+              className={`group flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-medium transition-all duration-150 focus-visible:outline-none ${
                 on
-                  ? "bg-neuro-cyan/10 text-neuro-cyan border border-neuro-cyan/40 shadow-[0_0_15px_rgba(0,240,255,0.15)] font-semibold"
-                  : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-200 border border-transparent"
+                  ? "bg-[#d4f538]/12 text-[#d4f538] border border-[#d4f538]/35 font-semibold"
+                  : "text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-100 border border-transparent"
               }`}
             >
               <div className="flex items-center gap-2.5">
-                <n.icon className={`h-4 w-4 transition-colors ${on ? "text-neuro-cyan drop-shadow-[0_0_6px_rgba(0,240,255,0.6)]" : "text-slate-400 group-hover:text-slate-200"}`} />
+                <n.icon className={`h-4 w-4 transition-colors ${on ? "text-[#d4f538]" : "text-zinc-400 group-hover:text-zinc-200"}`} />
                 <span>{n.label}</span>
               </div>
-              {on && <span className="text-[10px] text-neuro-cyan font-bold tracking-tighter">›</span>}
+              {on && <span className="h-1.5 w-1.5 rounded-full bg-[#d4f538]" />}
             </a>
           );
         })}
@@ -95,9 +94,9 @@ function Sidebar({ active, onNavigate }: { active: string; onNavigate: () => voi
       {/* Reference Scenario Presets */}
       <div className="px-3 pt-2">
         <div className="px-2 pb-2 flex items-center justify-between">
-          <h3 className="font-mono text-[11px] uppercase tracking-wider text-neuro-cyan/80 flex items-center gap-1.5">
-            <Sparkles className="h-3 w-3 text-neuro-cyan" />
-            [ REF // SCENARIOS ]
+          <h3 className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 flex items-center gap-1.5">
+            <Sparkles className="h-3 w-3 text-[#d4f538]" />
+            Quick Scenarios
           </h3>
         </div>
         <div className="space-y-1">
@@ -113,61 +112,61 @@ function Sidebar({ active, onNavigate }: { active: string; onNavigate: () => voi
                 onNavigate();
                 void loadSample(sample.id);
               }}
-              className="w-full text-left rounded-lg border border-white/[0.06] bg-neuro-surface/50 px-3 py-2 text-xs font-mono transition-all hover:border-neuro-cyan/40 hover:bg-neuro-cyan/[0.08] text-slate-300 flex items-center justify-between group"
+              className="w-full text-left rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-xs transition-all hover:border-[#d4f538]/35 hover:bg-[#d4f538]/[0.06] text-zinc-300 flex items-center justify-between group"
             >
               <span className="truncate">{sample.label}</span>
-              <ChevronRight className="h-3.5 w-3.5 text-slate-500 group-hover:text-neuro-cyan transition-transform group-hover:translate-x-0.5" />
+              <ChevronRight className="h-3.5 w-3.5 text-zinc-500 group-hover:text-[#d4f538] transition-transform group-hover:translate-x-0.5" />
             </button>
           ))}
         </div>
       </div>
 
       {/* Recent Investigations */}
-      <div className="mt-3 min-h-0 flex-1 overflow-y-auto px-3 border-t border-neuro-cyan/15 pt-3">
-        <h3 className="px-2 pb-2 font-mono text-[11px] uppercase tracking-wider text-slate-400">
-          [ TELEMETRY // LOGS ]
+      <div className="mt-3 min-h-0 flex-1 overflow-y-auto px-3 border-t border-white/[0.07] pt-3">
+        <h3 className="px-2 pb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+          Recent Incidents
         </h3>
         {list.length === 0 ? (
-          <p className="px-2 py-1 font-mono text-xs text-slate-500">No telemetry logged yet.</p>
+          <p className="px-2 py-1 text-xs text-zinc-500">No telemetry logged yet.</p>
         ) : (
           list.slice(0, 5).map((i) => (
             <a
               key={i.id}
               href={`#/investigations/${i.id}`}
               onClick={onNavigate}
-              className={`group mb-1.5 block rounded-lg border p-2.5 text-xs transition-all hover:border-neuro-cyan/40 hover:bg-neuro-surface/80 focus-visible:outline-none ${
+              className={`group mb-1.5 block rounded-xl border p-2.5 text-xs transition-all hover:border-[#d4f538]/35 hover:bg-white/[0.04] focus-visible:outline-none ${
                 i.status === "resolved"
-                  ? "border-neuro-emerald/20 bg-neuro-emerald/[0.03]"
+                  ? "border-emerald-500/20 bg-emerald-500/[0.04]"
                   : i.issue_count > 0
-                  ? "border-neuro-crimson/20 bg-neuro-crimson/[0.03]"
+                  ? "border-red-500/20 bg-red-500/[0.04]"
                   : "border-white/[0.06] bg-white/[0.02]"
               }`}
             >
-              <div className="line-clamp-1 font-semibold text-slate-200 group-hover:text-neuro-cyan transition-colors">
+              <div className="line-clamp-1 font-medium text-zinc-200 group-hover:text-[#d4f538] transition-colors">
                 {i.title}
               </div>
-              <div className="mt-1 flex items-center gap-2 font-mono text-[11px] text-slate-400">
+              <div className="mt-1 flex items-center gap-2 font-mono text-[11px] text-zinc-400">
                 {i.status === "resolved" ? (
-                  <span className="inline-flex items-center gap-1 font-semibold text-neuro-emerald">
+                  <span className="inline-flex items-center gap-1 font-semibold text-emerald-400">
                     <CheckCircle2 className="h-3 w-3" />
-                    SOLVED ✓
+                    Solved
                   </span>
                 ) : i.issue_count > 0 ? (
-                  <span className="inline-flex items-center gap-1 font-semibold text-neuro-crimson">
-                    <span className="h-1.5 w-1.5 rounded-full bg-neuro-crimson animate-pulse" />
-                    {i.issue_count} {i.issue_count === 1 ? "FAULT" : "FAULTS"}
+                  <span className="inline-flex items-center gap-1 font-semibold text-red-400">
+                    <span className="h-1.5 w-1.5 rounded-full bg-red-400 animate-pulse" />
+                    {i.issue_count} {i.issue_count === 1 ? "Fault" : "Faults"}
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 text-neuro-emerald">
-                    <span className="h-1.5 w-1.5 rounded-full bg-neuro-emerald" />
-                    CLEAN
+                  <span className="inline-flex items-center gap-1 text-emerald-400">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    Clean
                   </span>
                 )}
                 {i.status !== "resolved" && i.inconclusive_count > 0 && (
                   <span>· {i.inconclusive_count} inc</span>
                 )}
                 {i.simulated && (
-                  <span className="rounded bg-neuro-violet/20 px-1 text-neuro-violet font-mono text-[10px]">sim</span>
+                  <span className="rounded bg-emerald-500/15 px-1.5 text-emerald-300 font-mono text-[10px]">sim</span>
                 )}
               </div>
             </a>
@@ -176,43 +175,38 @@ function Sidebar({ active, onNavigate }: { active: string; onNavigate: () => voi
       </div>
 
       {/* Cloud Deployment, System About & Engine Status */}
-      <div className="p-3 border-t border-neuro-cyan/15 space-y-2">
+      <div className="p-3 border-t border-white/[0.07] space-y-2">
         <a
           href="https://linkguard-de1c.onrender.com/#/"
           target="_blank"
           rel="noreferrer"
-          className="flex items-center justify-between rounded-lg border border-neuro-cyan/30 bg-neuro-cyan/10 px-3 py-2 text-xs font-mono text-neuro-cyan hover:bg-neuro-cyan/20 hover:border-neuro-cyan/60 transition-all group"
+          className="flex items-center justify-between rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-3 py-2 text-xs font-medium text-emerald-300 hover:bg-emerald-500/15 hover:border-emerald-500/45 transition-all group"
           title="Open Live Cloud Deployment on Render"
         >
           <div className="flex items-center gap-2">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-neuro-cyan opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-neuro-cyan shadow-[0_0_8px_#00f0ff]" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
-            <span className="font-semibold tracking-wider text-white group-hover:text-neuro-cyan transition-colors">
-              LIVE CLOUD
-            </span>
+            <span className="text-white group-hover:text-emerald-300 transition-colors">Live Cloud</span>
           </div>
-          <span className="flex items-center gap-1 text-[10px] text-neuro-cyan/80 group-hover:text-white transition-colors">
+          <span className="flex items-center gap-1 text-[10px] font-mono text-emerald-300/80">
             onrender.com <ExternalLink className="h-3 w-3" />
           </span>
         </a>
 
-        <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-2.5 font-mono text-[11px] space-y-1">
-          <div className="flex items-center justify-between text-slate-400">
-            <span className="text-neuro-cyan/80 font-semibold">[ABOUT // SYS]</span>
-            <span className="text-[10px] text-slate-500">CSE3003</span>
-          </div>
-          <div className="text-[10px] text-slate-400 line-clamp-1">
-            LinkGuard Forensic Detective
+        <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-2.5 text-[11px] space-y-1">
+          <div className="flex items-center justify-between text-zinc-400">
+            <span className="font-semibold text-zinc-200">LinkGuard Forensics</span>
+            <span className="font-mono text-[10px] text-zinc-500">CSE3003</span>
           </div>
           <a
             href="https://github.com/k1krrish/linkguard"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-between pt-1 text-[10px] text-slate-400 hover:text-neuro-cyan transition-colors"
+            className="flex items-center justify-between pt-0.5 text-[10px] text-zinc-400 hover:text-[#d4f538] transition-colors"
           >
-            <span>GitHub Repository</span>
+            <span>github.com/k1krrish/linkguard</span>
             <ExternalLink className="h-2.5 w-2.5" />
           </a>
         </div>
@@ -235,37 +229,37 @@ function Topbar({ onMenu, active }: { onMenu: () => void; active: string }) {
   };
 
   return (
-    <header className="no-print flex h-14 items-center gap-3 border-b border-neuro-cyan/15 bg-neuro-abyss/85 px-4 backdrop-blur-xl sm:gap-4 sm:px-6 sticky top-0 z-20">
+    <header className="no-print flex h-14 items-center gap-3 border-b border-white/[0.07] bg-[#0e1114]/85 px-4 backdrop-blur-xl sm:gap-4 sm:px-6 sticky top-0 z-20">
       <button className="btn-ghost btn-sm shrink-0 lg:hidden" onClick={onMenu} aria-label="Toggle navigation">
         <Menu className="h-4 w-4" />
       </button>
 
-      <div className="flex min-w-0 items-center gap-2.5 font-mono text-xs sm:text-sm text-slate-400">
-        <Activity className="hidden h-3.5 w-3.5 shrink-0 text-neuro-cyan sm:block" />
-        <span className="hidden sm:inline text-neuro-cyan/80">LINKGUARD // HUD</span>
-        <span className="hidden text-slate-600 sm:inline">›</span>
-        <span className="truncate font-display font-bold uppercase tracking-wider text-white">{title}</span>
+      <div className="flex min-w-0 items-center gap-2.5 text-xs sm:text-sm text-zinc-400">
+        <Activity className="hidden h-4 w-4 shrink-0 text-[#d4f538] sm:block" />
+        <span className="hidden sm:inline font-medium text-zinc-400">LinkGuard</span>
+        <span className="hidden text-zinc-600 sm:inline">/</span>
+        <span className="truncate font-display font-semibold tracking-tight text-white">{title}</span>
       </div>
 
       <div className="ml-auto flex shrink-0 items-center gap-2">
         <button
-          className="btn-ghost btn-sm hidden sm:inline-flex border-neuro-cyan/40 text-neuro-cyan bg-neuro-cyan/10 hover:bg-neuro-cyan/20 hover:shadow-[0_0_12px_rgba(0,240,255,0.3)] transition-all font-mono text-xs"
+          className="btn-ghost btn-sm hidden sm:inline-flex text-xs"
           disabled={sampleBusy !== null}
           onClick={() => void loadNextSample(false)}
           title="Simulate a different network incident (cycles through DNS, TCP, HTTP, and packet drops)"
         >
-          <FlaskConical className={`h-3.5 w-3.5 text-neuro-cyan ${sampleBusy ? "animate-spin" : ""}`} />
-          <span>{sampleBusy ? "SIMULATING…" : "SIMULATE ⟳"}</span>
+          <FlaskConical className={`h-3.5 w-3.5 text-[#d4f538] ${sampleBusy ? "animate-spin" : ""}`} />
+          <span>{sampleBusy ? "Simulating…" : "Simulate"}</span>
         </button>
 
-        <button className="btn-ghost btn-sm font-mono text-xs" onClick={handleRefresh} title="Refresh telemetry records">
-          <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? "animate-spin text-neuro-cyan" : ""}`} />
-          <span className="hidden sm:inline">SYNC</span>
+        <button className="btn-ghost btn-sm text-xs" onClick={handleRefresh} title="Refresh telemetry records">
+          <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? "animate-spin text-[#d4f538]" : ""}`} />
+          <span className="hidden sm:inline">Sync</span>
         </button>
 
-        <button className="btn-primary btn-sm font-mono text-xs tracking-wider" onClick={() => go("/new")} aria-label="New investigation">
+        <button className="btn-primary btn-sm text-xs" onClick={() => go("/new")} aria-label="New investigation">
           <PlusCircle className="h-3.5 w-3.5" />
-          <span>+ NEW AUDIT</span>
+          <span>New Audit</span>
         </button>
       </div>
     </header>
