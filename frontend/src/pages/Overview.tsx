@@ -5,17 +5,14 @@ import {
   CheckCircle2,
   Clock,
   FlaskConical,
-  Gauge,
   Layers,
   Library,
   Loader2,
-  PlugZap,
   RotateCcw,
   ShieldAlert,
   ShieldCheck,
   Sparkles,
   Trash2,
-  Upload,
   X,
 } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -27,7 +24,7 @@ import { fmtClock, fmtTime, go, symptomLabel, useAsync } from "../lib";
 import type { InvestigationListItem } from "../types";
 
 /* ============================================================================
-   ISOMETRIC NETWORK TOPOLOGY HERO (SentriGO Operations Center Aesthetic)
+   ISOMETRIC NETWORK TOPOLOGY HERO (Exact Operations Center Aesthetic)
    ============================================================================ */
 function IsometricTopologySvg({ hasFault }: { hasFault: boolean }) {
   const highlightStroke = hasFault ? "#d4f538" : "#10b981";
@@ -35,85 +32,95 @@ function IsometricTopologySvg({ hasFault }: { hasFault: boolean }) {
 
   return (
     <svg
-      viewBox="0 0 1200 420"
+      viewBox="0 0 1280 420"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80 select-none"
+      className="pointer-events-none absolute inset-0 h-full w-full object-cover select-none"
       preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
     >
       <defs>
-        <radialGradient id="heroGlowLeft" cx="10%" cy="60%" r="55%">
-          <stop offset="0%" stopColor="rgba(212, 245, 56, 0.22)" />
+        <radialGradient id="heroGlowLeft" cx="6%" cy="72%" r="48%">
+          <stop offset="0%" stopColor="rgba(163, 230, 53, 0.34)" />
+          <stop offset="55%" stopColor="rgba(132, 204, 22, 0.09)" />
           <stop offset="100%" stopColor="rgba(9, 11, 13, 0)" />
         </radialGradient>
-        <radialGradient id="heroGlowNode" cx="52%" cy="48%" r="35%">
+        <radialGradient id="heroGlowNode" cx="50%" cy="46%" r="32%">
           <stop offset="0%" stopColor={hasFault ? "rgba(212, 245, 56, 0.16)" : "rgba(16, 185, 129, 0.16)"} />
           <stop offset="100%" stopColor="rgba(9, 11, 13, 0)" />
         </radialGradient>
         <linearGradient id="roadFade" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="rgba(255,255,255,0.02)" />
-          <stop offset="50%" stopColor="rgba(255,255,255,0.12)" />
-          <stop offset="100%" stopColor="rgba(255,255,255,0.02)" />
+          <stop offset="0%" stopColor="rgba(255,255,255,0.03)" />
+          <stop offset="50%" stopColor="rgba(255,255,255,0.16)" />
+          <stop offset="100%" stopColor="rgba(255,255,255,0.03)" />
+        </linearGradient>
+        <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="55%" stopColor="rgba(11, 13, 15, 0)" />
+          <stop offset="100%" stopColor="rgba(11, 13, 15, 0.92)" />
         </linearGradient>
       </defs>
 
-      <rect width="1200" height="420" fill="url(#heroGlowLeft)" />
-      <rect width="1200" height="420" fill="url(#heroGlowNode)" />
+      <rect width="1280" height="420" fill="url(#heroGlowLeft)" />
+      <rect width="1280" height="420" fill="url(#heroGlowNode)" />
 
-      {/* Isometric Grid Roads & Fiber Links */}
-      <g stroke="url(#roadFade)" strokeWidth="1.1">
-        <path d="M 120 340 L 620 50" />
-        <path d="M 240 410 L 820 75" />
-        <path d="M 380 420 L 980 75" />
-        <path d="M 180 120 L 760 450" />
-        <path d="M 380 30 L 990 380" />
-        <path d="M 560 -20 L 1140 315" />
-        {/* Roundabout / Core Router Ring */}
-        <ellipse cx="775" cy="242" rx="44" ry="25" stroke="rgba(255,255,255,0.16)" strokeWidth="1.5" />
-        <ellipse cx="775" cy="242" rx="22" ry="12" stroke="rgba(255,255,255,0.22)" strokeWidth="1.2" />
+      {/* Isometric Fiber Roads & Arteries */}
+      <g stroke="url(#roadFade)" strokeWidth="1.2">
+        <path d="M 80 350 L 640 30" />
+        <path d="M 190 420 L 820 55" />
+        <path d="M 360 420 L 990 55" />
+        <path d="M 150 110 L 760 455" />
+        <path d="M 350 20 L 980 385" />
+        <path d="M 550 -30 L 1160 320" />
+        <ellipse cx="815" cy="240" rx="46" ry="26" stroke="rgba(255,255,255,0.18)" strokeWidth="1.6" />
+        <ellipse cx="815" cy="240" rx="22" ry="12" stroke="rgba(255,255,255,0.24)" strokeWidth="1.2" />
       </g>
 
-      {/* Background Isometric Blocks (Dimmed Wireframe) */}
-      <g stroke="rgba(255,255,255,0.16)" strokeWidth="1" fill="rgba(18, 22, 26, 0.72)">
-        {/* Left Cluster */}
-        <polygon points="330,150 385,118 440,150 385,182" />
-        <polygon points="330,150 385,182 385,260 330,228" />
-        <polygon points="440,150 385,182 385,260 440,228" />
+      {/* Isometric Wireframe Nodes / Buildings */}
+      <g stroke="rgba(255,255,255,0.18)" strokeWidth="1" fill="rgba(16, 19, 23, 0.78)">
+        {/* Far Left */}
+        <polygon points="210,195 255,169 300,195 255,221" />
+        <polygon points="210,195 255,221 255,295 210,269" />
+        <polygon points="300,195 255,221 255,295 300,269" />
 
-        <polygon points="420,95 470,66 520,95 470,124" />
-        <polygon points="420,95 470,124 470,210 420,181" />
-        <polygon points="520,95 470,124 470,210 520,181" />
+        {/* Left Cluster */}
+        <polygon points="325,148 380,116 435,148 380,180" />
+        <polygon points="325,148 380,180 380,262 325,230" />
+        <polygon points="435,148 380,180 380,262 435,230" />
+
+        <polygon points="420,90 470,61 520,90 470,119" />
+        <polygon points="420,90 470,119 470,210 420,181" />
+        <polygon points="520,90 470,119 470,210 520,181" />
 
         {/* Back Tall Tower */}
-        <polygon points="590,42 645,10 700,42 645,74" />
-        <polygon points="590,42 645,74 645,180 590,148" />
-        <polygon points="700,42 645,74 645,180 700,148" />
+        <polygon points="605,34 660,2 715,34 660,66" />
+        <polygon points="605,34 660,66 660,175 605,143" />
+        <polygon points="715,34 660,66 660,175 715,143" />
 
         {/* Right Cluster */}
-        <polygon points="720,96 775,64 830,96 775,128" />
-        <polygon points="720,96 775,128 775,200 720,168" />
-        <polygon points="830,96 775,128 775,200 830,168" />
+        <polygon points="735,92 790,60 845,92 790,124" />
+        <polygon points="735,92 790,124 790,198 735,166" />
+        <polygon points="845,92 790,124 790,198 845,166" />
 
-        <polygon points="815,135 875,100 935,135 875,170" />
-        <polygon points="815,135 875,170 875,245 815,210" />
-        <polygon points="935,135 875,170 875,245 935,210" />
+        <polygon points="840,130 900,95 960,130 900,165" />
+        <polygon points="840,130 900,165 900,242 840,207" />
+        <polygon points="960,130 900,165 900,242 960,207" />
 
         {/* Lower Left */}
-        <polygon points="270,255 320,226 370,255 320,284" />
-        <polygon points="270,255 320,284 320,350 270,321" />
-        <polygon points="370,255 320,284 320,350 370,321" />
+        <polygon points="275,260 325,231 375,260 325,289" />
+        <polygon points="275,260 325,289 325,355 275,326" />
+        <polygon points="375,260 325,289 325,355 375,326" />
       </g>
 
       {/* Highlighted Primary Node (Acid-Lime / Emerald Outline) */}
-      <g stroke={highlightStroke} strokeWidth="2" fill={highlightFill}>
-        <polygon points="545,138 602,105 659,138 602,171" />
-        <polygon points="545,138 602,171 602,292 545,259" />
-        <polygon points="659,138 602,171 602,292 659,259" />
-        {/* Inner structural ribs */}
-        <line x1="574" y1="155" x2="574" y2="275" stroke={highlightStroke} strokeOpacity="0.45" strokeWidth="1" />
-        <line x1="630" y1="155" x2="630" y2="275" stroke={highlightStroke} strokeOpacity="0.45" strokeWidth="1" />
+      <g stroke={highlightStroke} strokeWidth="2.1" fill={highlightFill}>
+        <polygon points="560,132 618,98 676,132 618,166" />
+        <polygon points="560,132 618,166 618,292 560,258" />
+        <polygon points="676,132 618,166 618,292 676,258" />
+        <line x1="589" y1="149" x2="589" y2="275" stroke={highlightStroke} strokeOpacity="0.45" strokeWidth="1" />
+        <line x1="647" y1="149" x2="647" y2="275" stroke={highlightStroke} strokeOpacity="0.45" strokeWidth="1" />
       </g>
+
+      <rect width="1280" height="420" fill="url(#bottomFade)" />
     </svg>
   );
 }
@@ -133,43 +140,41 @@ function HeroSpotlight({
   const metricValue = topIncident ? (topIncident.issue_count > 0 ? topIncident.issue_count : topIncident.inconclusive_count) : 0;
 
   return (
-    <section className="relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0e1114] min-h-[260px] p-5 sm:p-7 flex flex-col justify-between shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)]">
+    <section className="relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0c0e10] min-h-[290px] p-5 sm:p-7 flex flex-col justify-between shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)]">
       <IsometricTopologySvg hasFault={Boolean(hasFault)} />
 
       {/* Top Overlay Bar */}
       <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 text-xs font-medium text-zinc-400">
-          <span className="font-display font-semibold tracking-tight text-white">LinkGuard</span>
+        <div className="flex items-center gap-2 text-xs font-medium text-zinc-400">
+          <span className="font-display font-semibold text-white">LinkGuard</span>
           <span className="text-zinc-600">·</span>
-          <span>Evidence-Based Forensics</span>
+          <span>Network Forensics</span>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-black/50 px-3 py-1 text-xs text-zinc-300 backdrop-blur-md">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-            </span>
-            <span className="font-medium text-white">Live Data</span>
-            <span className="font-mono text-zinc-400">{fmtClock(new Date().toISOString())}</span>
-          </div>
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-black/55 px-3 py-1 text-xs text-zinc-300 backdrop-blur-md">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+          </span>
+          <span className="font-medium text-white">Live Data</span>
+          <span className="font-mono text-zinc-400">{fmtClock(new Date().toISOString())}</span>
         </div>
       </div>
 
-      {/* Floating Topology Callout Pills (Desktop) */}
-      <div className="pointer-events-none relative z-10 my-3 hidden md:flex items-center justify-center gap-20">
-        <div className="inline-flex items-center gap-2 rounded-full border border-dashed border-white/25 bg-black/45 px-3.5 py-1.5 text-xs text-zinc-200 backdrop-blur-md">
+      {/* Floating Topology Callout Pills */}
+      <div className="pointer-events-none relative z-10 my-4 hidden md:flex items-center justify-center gap-24">
+        <div className="inline-flex items-center gap-2 rounded-full border border-dashed border-white/25 bg-black/50 px-3.5 py-1.5 text-xs text-zinc-200 backdrop-blur-md">
           <span className="h-2 w-2 rounded-full bg-zinc-300" />
           <span>Core DNS Resolver · Node 08</span>
         </div>
-        <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-zinc-900/75 px-3.5 py-1.5 text-xs text-white backdrop-blur-md shadow-lg">
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-zinc-900/80 px-3.5 py-1.5 text-xs text-white backdrop-blur-md shadow-lg">
           <span className={`h-2 w-2 rounded-full ${hasFault ? "bg-[#d4f538]" : "bg-emerald-400"}`} />
           <span>{topIncident?.target || "Edge Gateway · Port 443"}</span>
         </div>
       </div>
 
       {/* Bottom Row: Title + Floating Spotlight Card */}
-      <div className="relative z-10 mt-4 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      <div className="relative z-10 mt-2 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <div className="mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-3 py-0.5 text-xs font-semibold text-emerald-300">
             <ShieldCheck className="h-3.5 w-3.5" />
@@ -183,11 +188,11 @@ function HeroSpotlight({
         </div>
 
         {/* Right Floating Glass Threat/Incident Spotlight Card */}
-        <div className="w-full lg:w-[320px] rounded-2xl border border-white/[0.12] bg-[#14171a]/85 p-4 backdrop-blur-xl shadow-2xl">
+        <div className="w-full lg:w-[320px] rounded-2xl border border-white/[0.12] bg-[#14171a]/88 p-4 backdrop-blur-xl shadow-2xl">
           <div className="flex items-center justify-between text-xs text-zinc-400">
             <span className="inline-flex items-center gap-1.5 font-medium text-zinc-200">
               <ShieldAlert className={`h-3.5 w-3.5 ${hasFault ? "text-[#d4f538]" : "text-emerald-400"}`} />
-              {topIncident ? "Active Spotlight" : "System Status"}
+              {topIncident ? "Active Fault" : "System Status"}
             </span>
             <span className="truncate max-w-[140px] font-mono text-[11px] text-zinc-400">
               {topIncident?.target || `${activeCount} active`}
@@ -205,18 +210,17 @@ function HeroSpotlight({
             <span className={`text-xs font-medium ${hasFault ? "text-[#d4f538]" : "text-emerald-400"}`}>
               {topIncident
                 ? topIncident.issue_count > 0
-                  ? `${topIncident.issue_count === 1 ? "Fault" : "Faults"} · Critical`
+                  ? `${topIncident.issue_count === 1 ? "Fault" : "Faults"} · High`
                   : "Inconclusive"
-                : "All checks clear"}
+                : "Healthy"}
             </span>
           </div>
 
           <button
-            className="btn btn-primary w-full mt-3.5 text-xs font-semibold"
+            className="btn btn-primary w-full mt-3.5 rounded-full text-xs font-semibold"
             onClick={() => (topIncident ? go(`/investigations/${topIncident.id}`) : onNewAudit())}
           >
             <span>{topIncident ? "View Details" : "Start New Audit"}</span>
-            <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
       </div>
@@ -239,7 +243,6 @@ function IncidentAnalytics({
   const [windowMode, setWindowMode] = useState<"all" | "active" | "solved">("all");
   const scoped = windowMode === "active" ? activeList : windowMode === "solved" ? solvedList : list;
 
-  // Equalizer bars derived from scoped investigations (padded to 18 bars for visual rhythm)
   const bars = useMemo(() => {
     const base = scoped.slice(0, 18).reverse();
     const out: { label: string; value: number; isPeak: boolean }[] = [];
@@ -249,7 +252,7 @@ function IncidentAnalytics({
         const weight = Math.max(2, item.issue_count * 3 + item.inconclusive_count * 2 + item.ok_count);
         out.push({
           label: item.title.replace("[SIMULATED] ", ""),
-          value: Math.min(100, 22 + weight * 11),
+          value: Math.min(100, 24 + weight * 11),
           isPeak: item.issue_count > 0,
         });
       } else {
@@ -263,7 +266,6 @@ function IncidentAnalytics({
     return out;
   }, [scoped]);
 
-  // Symptom / Incident Types breakdown
   const symptomCounts = useMemo(() => {
     const total = Math.max(scoped.length, 1);
     const groups = [
@@ -274,11 +276,10 @@ function IncidentAnalytics({
     ];
     return groups.map((g) => {
       const count = scoped.filter((i) => i.symptom === g.key).length;
-      return { ...g, count, pct: Math.round((count / total) * 100) };
+      return { ...g, count, pct: scoped.length ? Math.round((count / total) * 100) : 0 };
     });
   }, [scoped]);
 
-  // Source breakdown
   const sourceCounts = useMemo(() => {
     const maxCount = Math.max(
       1,
@@ -328,17 +329,13 @@ function IncidentAnalytics({
           <div className="text-xs font-medium text-zinc-400 mb-3">Trends</div>
           <div className="flex h-28 items-end gap-1.5 pt-2">
             {bars.map((b, idx) => (
-              <div
-                key={idx}
-                title={`${b.label}`}
-                className="flex-1 flex flex-col justify-end h-full group"
-              >
+              <div key={idx} title={`${b.label}`} className="flex-1 flex flex-col justify-end h-full group">
                 <div
                   style={{ height: `${b.value}%` }}
                   className={`w-full rounded-full transition-all duration-300 ${
                     b.isPeak
                       ? "bg-gradient-to-t from-emerald-400 to-[#d4f538] group-hover:brightness-110"
-                      : "bg-zinc-600/60 group-hover:bg-zinc-400/80"
+                      : "bg-zinc-600/50 group-hover:bg-zinc-400/80"
                   }`}
                 />
               </div>
@@ -400,17 +397,21 @@ function IncidentAnalytics({
 }
 
 /* ============================================================================
-   RIGHT FEED: NETWORK INCIDENTS (Matching Guard Incidents list)
+   RIGHT FEED: NETWORK INCIDENTS (Spans KPI + Analytics height like SentriGO)
    ============================================================================ */
 function IncidentFeed({
   list,
   onViewAll,
+  onSimulate,
+  simBusy,
 }: {
   list: InvestigationListItem[];
   onViewAll: () => void;
+  onSimulate: () => void;
+  simBusy: boolean;
 }) {
   return (
-    <div className="glass p-5 flex flex-col justify-between">
+    <div className="glass p-5 h-full flex flex-col justify-between">
       <div>
         <div className="flex items-center justify-between mb-4">
           <h2 className="font-display text-base font-semibold text-white">Network Incidents</h2>
@@ -418,10 +419,22 @@ function IncidentFeed({
         </div>
 
         {list.length === 0 ? (
-          <p className="text-xs text-zinc-400 py-6 text-center">No incidents recorded yet.</p>
+          <div className="rounded-xl border border-dashed border-white/[0.10] bg-white/[0.02] p-5 text-center space-y-3 my-4">
+            <p className="text-xs text-zinc-400 leading-relaxed">
+              No incidents recorded yet. Load a simulated incident or run a live probe to populate telemetry.
+            </p>
+            <button
+              className="btn-primary btn-sm rounded-full w-full text-xs"
+              disabled={simBusy}
+              onClick={onSimulate}
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>{simBusy ? "Simulating…" : "Simulate Incident"}</span>
+            </button>
+          </div>
         ) : (
           <div className="space-y-3">
-            {list.slice(0, 4).map((i) => {
+            {list.slice(0, 5).map((i) => {
               const isSolved = i.status === "resolved";
               const isCrit = !isSolved && i.issue_count > 0;
               return (
@@ -440,10 +453,8 @@ function IncidentFeed({
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="truncate text-xs font-semibold text-zinc-100 group-hover:text-[#d4f538] transition-colors">
-                        {i.title.replace("[SIMULATED] ", "")}
-                      </span>
+                    <div className="truncate text-xs font-semibold text-zinc-100 group-hover:text-[#d4f538] transition-colors">
+                      {i.title.replace("[SIMULATED] ", "")}
                     </div>
                     <div className="mt-0.5 text-[11px] text-zinc-500 font-mono truncate">
                       {fmtClock(i.created_at)} · {i.target || symptomLabel(i.symptom)}
@@ -486,7 +497,7 @@ function IncidentFeed({
 }
 
 /* ============================================================================
-   REFERENCE SCENARIOS & QUICKSTART
+   REFERENCE SCENARIOS & FINDINGS
    ============================================================================ */
 function Samples() {
   const { loadSample, sampleBusy, sampleError } = useApp();
@@ -552,51 +563,6 @@ function Samples() {
             </div>
           </div>
         ))}
-      </div>
-    </Panel>
-  );
-}
-
-function FirstRun() {
-  const steps = [
-    {
-      icon: FlaskConical,
-      title: "Load Reference Scenario",
-      text: "Start with an offline simulated incident to immediately inspect rule evaluations and packet headers.",
-    },
-    {
-      icon: PlugZap,
-      title: "Run Live Network Probes",
-      text: "Test DNS resolution, TCP handshake completion, and HTTP status codes against public hosts.",
-    },
-    {
-      icon: Upload,
-      title: "Analyze PCAP Capture",
-      text: "Upload a Wireshark capture file (.pcap/.pcapng) for in-memory protocol flow dissection.",
-    },
-  ];
-
-  return (
-    <Panel title="Network Detective Quickstart" icon={Gauge}>
-      <ol className="grid gap-4 md:grid-cols-3">
-        {steps.map((s, i) => (
-          <li key={s.title} className="glass-card p-4 sm:p-5">
-            <div className="flex items-center gap-2 text-xs font-semibold text-zinc-200">
-              <span className="grid h-6 w-6 place-items-center rounded-md bg-[#d4f538]/15 font-mono text-xs text-[#d4f538] font-bold">
-                {i + 1}
-              </span>
-              <s.icon className="h-4 w-4 text-emerald-400" />
-              {s.title}
-            </div>
-            <p className="mt-2.5 text-xs sm:text-sm text-zinc-400 leading-relaxed">{s.text}</p>
-          </li>
-        ))}
-      </ol>
-      <div className="mt-4 flex gap-2">
-        <button className="btn btn-primary" onClick={() => go("/new")}>
-          <PlugZap className="h-4 w-4" />
-          Start New Investigation
-        </button>
       </div>
     </Panel>
   );
@@ -687,12 +653,13 @@ export function Overview() {
   };
 
   const scrollToWorkbench = () => {
-    document.getElementById("incident-workbench")?.scrollIntoView({ behavior: "smooth" });
+    const el = document.getElementById("incident-workbench") ?? document.getElementById("reference-scenarios");
+    el?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <div className="space-y-6">
-      {/* Operations Center Hero */}
+    <div className="space-y-5">
+      {/* 1. Operations Center Hero */}
       <HeroSpotlight
         topIncident={topActive}
         activeCount={activeCount}
@@ -711,7 +678,7 @@ export function Overview() {
           </div>
           <div className="flex items-center gap-2">
             <button
-              className="btn-primary btn-sm text-xs"
+              className="btn-primary btn-sm rounded-full text-xs"
               onClick={() => {
                 if (activeList.length > 0) go(`/investigations/${activeList[0].id}`);
               }}
@@ -731,90 +698,90 @@ export function Overview() {
 
       {listError && <ErrorBox message={listError} onRetry={refresh} />}
 
-      {/* 4-Column KPI Row */}
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {listLoading && list.length === 0 ? (
-          Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-28" />)
-        ) : (
-          <>
-            <div
-              onClick={() => {
-                setTab("active");
-                scrollToWorkbench();
-              }}
-              className={`h-full cursor-pointer rounded-2xl transition-all ${
-                tab === "active" ? "ring-1 ring-[#d4f538]/50" : "hover:brightness-105"
-              }`}
-            >
-              <Stat
-                label="Active Incidents"
-                value={activeCount}
-                icon={Layers}
-                tone="text-white"
-                hint={`${activeIssues} critical faults · ${solvedCount} solved`}
-              />
-            </div>
+      {/* 2. Unified Operations Bento: Left (4 KPIs + Incident Analytics) & Right (Network Incidents Feed) */}
+      <div className="grid gap-4 xl:grid-cols-12 items-stretch">
+        <div className="xl:col-span-9 space-y-4">
+          {/* 4-Column KPI Row */}
+          <div className="grid grid-cols-2 gap-3.5 md:grid-cols-4">
+            {listLoading && list.length === 0 ? (
+              Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-28" />)
+            ) : (
+              <>
+                <div
+                  onClick={() => {
+                    setTab("active");
+                    scrollToWorkbench();
+                  }}
+                  className={`h-full cursor-pointer rounded-2xl transition-all ${
+                    tab === "active" ? "ring-1 ring-[#d4f538]/40" : "hover:brightness-105"
+                  }`}
+                >
+                  <Stat
+                    label="Active Incidents"
+                    value={activeCount}
+                    icon={Layers}
+                    tone="text-white"
+                    hint={`${activeIssues} faults · ${solvedCount} solved`}
+                  />
+                </div>
 
-            <div className="h-full">
-              <Stat
-                label="Active Faults"
-                value={activeIssues}
-                icon={AlertOctagon}
-                tone={activeIssues > 0 ? "text-[#d4f538]" : "text-emerald-400"}
-                hint={
-                  solvedCount > 0
-                    ? `${activeIssues} remaining (${solvedCount} resolved)`
-                    : "From 10 diagnostic rules"
-                }
-              />
-            </div>
+                <div className="h-full">
+                  <Stat
+                    label="Active Faults"
+                    value={activeIssues}
+                    icon={AlertOctagon}
+                    tone={activeIssues > 0 ? "text-[#d4f538]" : "text-emerald-400"}
+                    hint={solvedCount > 0 ? `${activeIssues} remaining` : "From 10 rules"}
+                  />
+                </div>
 
-            <div
-              onClick={() => {
-                setTab("solved");
-                scrollToWorkbench();
-              }}
-              className={`h-full cursor-pointer rounded-2xl transition-all ${
-                tab === "solved" ? "ring-1 ring-emerald-400/50" : "hover:brightness-105"
-              }`}
-            >
-              <Stat
-                label="Solved Issues"
-                value={solvedCount}
-                icon={CheckCircle2}
-                tone="text-emerald-400"
-                hint={solvedCount > 0 ? "Verified & archived" : "0 resolved yet"}
-              />
-            </div>
+                <div
+                  onClick={() => {
+                    setTab("solved");
+                    scrollToWorkbench();
+                  }}
+                  className={`h-full cursor-pointer rounded-2xl transition-all ${
+                    tab === "solved" ? "ring-1 ring-emerald-400/40" : "hover:brightness-105"
+                  }`}
+                >
+                  <Stat
+                    label="Solved Issues"
+                    value={solvedCount}
+                    icon={CheckCircle2}
+                    tone="text-emerald-400"
+                    hint={solvedCount > 0 ? "Verified & archived" : "0 resolved yet"}
+                  />
+                </div>
 
-            <div className="h-full">
-              <Stat
-                label="Packets Inspected"
-                value={packets.toLocaleString()}
-                icon={Clock}
-                tone="text-white"
-                hint="Across in-memory PCAP traces"
-              />
-            </div>
-          </>
-        )}
+                <div className="h-full">
+                  <Stat
+                    label="Packets Inspected"
+                    value={packets.toLocaleString()}
+                    icon={Clock}
+                    tone="text-white"
+                    hint="In-memory PCAPs"
+                  />
+                </div>
+              </>
+            )}
+          </div>
+
+          {/* Incident Analytics */}
+          <IncidentAnalytics list={list} activeList={activeList} solvedList={solvedList} />
+        </div>
+
+        {/* Right Column: Network Incidents Feed spanning KPI + Analytics height */}
+        <div className="xl:col-span-3">
+          <IncidentFeed
+            list={list}
+            onViewAll={scrollToWorkbench}
+            onSimulate={() => void loadNextSample(false)}
+            simBusy={sampleBusy !== null}
+          />
+        </div>
       </div>
 
-      {list.length === 0 && !listLoading && !listError && <FirstRun />}
-
-      {/* Analytics + Incident Feed Bento */}
-      {list.length > 0 && (
-        <div className="grid gap-5 xl:grid-cols-3">
-          <div className="xl:col-span-2">
-            <IncidentAnalytics list={list} activeList={activeList} solvedList={solvedList} />
-          </div>
-          <div className="xl:col-span-1">
-            <IncidentFeed list={list} onViewAll={scrollToWorkbench} />
-          </div>
-        </div>
-      )}
-
-      {/* Full Operations Workbench (Active Table & Solved Library) */}
+      {/* 3. Full Operations Workbench (Active Table & Solved Library) */}
       {list.length > 0 && (
         <div id="incident-workbench" className="space-y-4 pt-2">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] pb-3">
@@ -1113,7 +1080,7 @@ export function Overview() {
         </div>
       )}
 
-      {/* Latest Findings Preview */}
+      {/* 4. Latest Findings Preview */}
       {list.length > 0 && (
         <Panel
           title={activeList.length > 0 ? "Active Diagnostic Findings" : "Most Recent Remediated Findings"}
@@ -1132,8 +1099,10 @@ export function Overview() {
         </Panel>
       )}
 
-      {/* Reference Scenarios Grid */}
-      <Samples />
+      {/* 5. Reference Scenarios Grid */}
+      <div id="reference-scenarios">
+        <Samples />
+      </div>
     </div>
   );
 }
